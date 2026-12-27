@@ -10,10 +10,31 @@ export const productSlice = createSlice({
   name: "product",
   initialState,
   reducers: {
-    addToCart: () => {},
-    removeFromCart: () => {},
-    decreseQuantity: () => {},
-    increaseQuantity: () => {},
+    addToCart: (state, action) => {
+      let productdata = action.payload;
+      state.cart[productdata.id]={
+        data: productdata,
+        quantity: 1,
+      }
+    },
+    removeFromCart: (state, action) => {
+        let id = action.payload;
+        delete state.cart[id];
+    },
+    decreaseQuantity: (state, action) => {
+      let id = action.payload;
+      if(state.cart[id].quantity > 1){
+        state.cart[id].quantity =  state.cart[id].quantity-1;
+      }else{
+         delete state.cart[id];
+      }
+
+    },
+    increaseQuantity: (state, action) => {
+      let id = action.payload;
+      state.cart[id].quantity =  state.cart[id].quantity+1;
+
+    },
   },
 });
 

@@ -5,7 +5,7 @@ import ChevronDown from "../Icons/ChevronDown";
 
 const PdpReviews = ({ data }) => {
   const [openIndex, setOpenIndex] = useState(null);
-
+   console.log(data);
   return (
     <div className="w-full my-10">
 
@@ -23,11 +23,11 @@ const PdpReviews = ({ data }) => {
       <div className="space-y-3">
 
         {data.map(function (reviewObj, idx) {
-          let isReviewOpen = openIndex == idx;
+          let isReviewOpen = openIndex === idx;
 
           return (
             <div
-              key={idx}
+              key={reviewObj.idx}
               className={`overflow-hidden rounded-xl border transition-all duration-200 ${
                 isReviewOpen
                   ? "border-indigo-200 bg-indigo-50/30"

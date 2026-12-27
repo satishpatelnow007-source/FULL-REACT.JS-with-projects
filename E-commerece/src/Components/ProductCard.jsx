@@ -3,11 +3,26 @@ import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
 import { ThemeContext } from "../ThemeContext/Theme";
 
+import {useNavigate} from "react-router-dom"
+import useCart from "../Hooks/useCart";
+
+
 
 const ProductCard = ({ data }) => {
-  const {isLightTheme} = useContext(ThemeContext);
+
+
+  const navigate = useNavigate();
+ const {isProductData,handleCart} = useCart(data)
+
+
   return (
-    <div className={`group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl ${isLightTheme() ? "bg-white" : "bg-black"}`}>
+
+    <div 
+       onClick={() =>{
+        navigate(`/product/${data.id}`);
+       }}
+    
+    className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl">
       {/* Image Container */}
       <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gray-50 p-5">
         {/* Discount Badge */}
@@ -74,11 +89,12 @@ const ProductCard = ({ data }) => {
 
         {/* Add to Cart Button */}
         <button
+        onClick={handleCart}
           type="button"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-indigo-600 active:scale-[0.98]"
         >
           <Cart />
-          Add to Cart
+          {isProductData ? "Remove from cart" : "Add to cart"}
         </button>
       </div>
     </div>
