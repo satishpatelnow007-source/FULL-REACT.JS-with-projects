@@ -5,14 +5,18 @@ import { ThemeContext } from "../ThemeContext/Theme";
 
 import {useNavigate} from "react-router-dom"
 import useCart from "../Hooks/useCart";
+import useWishlist from "../Hooks/useWishlist";
+import Close from "../Icons/Close";
 
 
 
-const ProductCard = ({ data }) => {
+
+const ProductCard = ({ data,screen }) => {
 
 
   const navigate = useNavigate();
  const {isProductData,handleCart} = useCart(data)
+ const {isProductInWishlist, handleWishlist} = useWishlist(data);
 
 
   return (
@@ -32,11 +36,20 @@ const ProductCard = ({ data }) => {
 
         {/* Wishlist Button */}
         <button
+           onClick={(event) => {
+            event.stopPropagation();
+           handleWishlist();
+           }}
           type="button"
           aria-label="Add to wishlist"
-          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition-all duration-200 hover:bg-red-50 hover:text-red-500"
+          aria-pressed={isProductInWishlist}
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full  bg-white text-gray-600 shadow-sm transition-all duration-200 hover:bg-red-50 hover:text-red-500 "
         >
-          <Wishlist />
+          {screen == "wishlist" ? (
+            <Close />  ): 
+            (<Wishlist fill={isProductInWishlist ? "red" : "black"} />)
+          }
+          {/* <Wishlist fill={isProductInWishlist ? "red" : "black"} /> */}
         </button>
 
         {/* Product Image */}
@@ -89,12 +102,22 @@ const ProductCard = ({ data }) => {
 
         {/* Add to Cart Button */}
         <button
-        onClick={handleCart}
+        onClick={(event) =>{
+          event.stopPropagation();
+          if(screen == "wishlist" && !isProductData){
+            handleWishlist();
+          }
+          handleCart();
+        }}
           type="button"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-indigo-600 active:scale-[0.98]"
         >
           <Cart />
-          {isProductData ? "Remove from cart" : "Add to cart"}
+          {isProductData 
+          ? "Remove from cart" 
+          : screen == "wishlist" 
+          ? "move to cart" :
+           "Add to cart"}
         </button>
       </div>
     </div>
